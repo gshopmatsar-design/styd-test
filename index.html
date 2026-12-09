@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Токсичный у тебя стыд или здоровый? · тест Алины Агеевой</title>
+<meta name="description" content="20 утверждений, 3 минуты. Узнаешь, какой стыд живет в тебе и в какой сфере жизни он бьет сильнее всего.">
+<meta property="og:title" content="Токсичный у тебя стыд или здоровый?">
+<meta property="og:description" content="Тест Алины Агеевой: 3 минуты, и ты увидишь, где стыд держит тебя сильнее всего.">
+<meta property="og:image" content="iceberg.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050b0d;--deep:#0a1a1f;--card:rgba(14,32,38,.72);--line:rgba(110,207,213,.18);--t:#6ecfd5;--t2:#2e676d;--cream:#f8f5e7;--txt:#e9f1f2;--mut:#8fa6aa}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--txt);font-family:Montserrat,sans-serif;font-size:16px;line-height:1.5}
+body{min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#0d2a31 0%,var(--bg) 60%)}
+.app{max-width:560px;margin:0 auto;padding:20px 18px 40px;min-height:100vh;display:flex;flex-direction:column}
+.scr{display:none;flex:1;flex-direction:column;animation:in .45s ease}
+.scr.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2,.osw{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em;font-weight:500;line-height:1.05;margin:0}
+.tq{color:var(--t)}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--t);font-weight:600}
+.btn{display:block;width:100%;border:0;border-radius:40px;padding:18px 22px;font:600 16px Montserrat,sans-serif;background:var(--t);color:#03292c;cursor:pointer;text-align:center;text-decoration:none;transition:transform .15s,box-shadow .2s;box-shadow:0 0 0 0 rgba(110,207,213,.5)}
+.btn:active{transform:scale(.98)}
+.btn.pulse{animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(110,207,213,.45)}70%{box-shadow:0 0 0 16px rgba(110,207,213,0)}100%{box-shadow:0 0 0 0 rgba(110,207,213,0)}}
+.ghost{background:transparent;color:var(--mut);border:0;font:500 14px Montserrat;cursor:pointer;padding:8px 0}
+
+/* старт */
+#start{justify-content:flex-start}
+.hero{position:relative;margin:-20px -18px 0;height:58vh;min-height:360px;background:url(iceberg.jpg) center 20%/cover;}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,11,13,.1) 0%,rgba(5,11,13,.35) 50%,var(--bg) 100%)}
+.hero .tag{position:absolute;left:18px;top:20px;z-index:2}
+.start-body{margin-top:-90px;position:relative;z-index:2}
+#start h1{font-size:44px;margin:10px 0 14px}
+.lead{color:#c8d8da;font-size:16px;margin:0 0 18px}
+.meta{display:flex;gap:10px;margin:0 0 22px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:30px;padding:7px 13px;font-size:13px;color:var(--cream);background:rgba(110,207,213,.06)}
+.by{color:var(--mut);font-size:13px;margin-top:14px;text-align:center}
+
+/* вопросы */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;min-height:36px}
+.count{font-family:Oswald;font-size:15px;color:var(--mut);letter-spacing:.06em}
+.count b{color:var(--t);font-weight:500}
+.bar{height:4px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;margin-bottom:36px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--t2),var(--t));transition:width .4s ease}
+.q-wrap{flex:1;display:flex;flex-direction:column;justify-content:center}
+.q-depth{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--t);margin-bottom:12px;opacity:.85}
+.q{font-size:25px;line-height:1.3;font-weight:600;color:var(--cream);margin:0 0 34px;min-height:3.9em;transition:opacity .25s}
+.ans{display:flex;flex-direction:column;gap:10px}
+.ans button{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:16px;padding:17px 18px;font:500 16px Montserrat;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;transition:.18s}
+.ans button .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--t2);flex:none;transition:.18s}
+.ans button:hover{border-color:rgba(110,207,213,.45)}
+.ans button.sel{border-color:var(--t);background:rgba(110,207,213,.14)}
+.ans button.sel .dot{background:var(--t);border-color:var(--t);box-shadow:inset 0 0 0 4px #0a1a1f}
+
+/* подсчет */
+#calc{align-items:center;justify-content:center;text-align:center}
+.sink{width:120px;height:160px;position:relative;margin-bottom:26px}
+.sink:before{content:"";position:absolute;left:0;right:0;top:40px;height:2px;background:var(--t);opacity:.6}
+.sink i{position:absolute;left:50%;top:0;width:70px;height:120px;margin-left:-35px;background:linear-gradient(180deg,#e9f7f8 0 26%,var(--t) 26%,var(--t2) 100%);clip-path:polygon(50% 0,80% 22%,100% 34%,78% 70%,50% 100%,22% 70%,0 34%,20% 22%);animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(12px)}}
+#calc p{color:var(--mut)}
+
+/* результат */
+.res-head{text-align:center;padding:10px 0 6px}
+.verdict{font-size:34px;margin:8px 0 6px}
+.pct{font-family:Oswald;font-size:88px;line-height:1;color:var(--t);font-weight:500;text-shadow:0 0 40px rgba(110,207,213,.35)}
+.gauge{position:relative;height:10px;border-radius:10px;background:linear-gradient(90deg,#a7c392 0 15%,#6ecfd5 15% 50%,#2e676d 50% 100%);margin:18px 4px 6px}
+.gauge .pin{position:absolute;top:-6px;width:4px;height:22px;background:var(--cream);border-radius:3px;left:0;transition:left 1.4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(248,245,231,.7)}
+.gl{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin:0 2px 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;backdrop-filter:blur(6px)}
+.card h2{font-size:24px;margin-bottom:10px}
+.card p{margin:0 0 10px;color:#cfdcde}
+.card p:last-child{margin-bottom:0}
+.quote{border-left:3px solid var(--t);padding:2px 0 2px 12px;color:var(--cream);font-style:italic;margin:12px 0}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.vs div{border-radius:14px;padding:12px;font-size:14px}
+.vs .h{background:rgba(167,195,146,.1);border:1px solid rgba(167,195,146,.3)}
+.vs .x{background:rgba(110,207,213,.1);border:1px solid rgba(110,207,213,.35)}
+.vs b{display:block;font-family:Oswald;text-transform:uppercase;font-weight:500;font-size:15px;margin-bottom:4px}
+.sphere-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--t);margin-bottom:6px}
+.marked{list-style:none;padding:0;margin:8px 0 14px}
+.marked li{padding:9px 12px;border-radius:12px;background:rgba(248,245,231,.06);margin-bottom:6px;color:var(--cream);font-size:15px}
+.marked li:before{content:"✓";color:var(--t);font-weight:700;margin-right:8px}
+.rows{display:grid;gap:12px;margin-top:6px}
+.row{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.row .ic{width:36px;height:36px;border-radius:50%;background:rgba(110,207,213,.12);display:grid;place-items:center;font-family:Oswald;color:var(--t);font-size:15px}
+.row b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--t);margin-bottom:2px}
+.row span{color:#d6e2e3;font-size:15px}
+.spheres{display:grid;gap:11px;margin-top:6px}
+.sp{font-size:14px}
+.sp .nm{display:flex;justify-content:space-between;margin-bottom:5px;color:#cfdcde}
+.sp .nm b{color:var(--t);font-family:Oswald;font-weight:500}
+.sp .tr{height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden}
+.sp .tr i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--t2),var(--t));transition:width 1.2s ease}
+.sp.lead .nm{color:var(--cream);font-weight:600}
+.cta{background:linear-gradient(160deg,rgba(110,207,213,.16),rgba(14,32,38,.85));border-color:rgba(110,207,213,.4)}
+.cta h2{font-size:30px}
+.cta .when{font-family:Oswald;text-transform:uppercase;color:var(--cream);letter-spacing:.06em;font-size:15px;margin:8px 0 16px}
+.note{color:var(--mut);font-size:12px;text-align:center;margin:14px 0 0}
+.again{text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- СТАРТ -->
+<section class="scr on" id="start">
+  <div class="hero"><div class="tag kicker">Тест Алины Агеевой</div></div>
+  <div class="start-body">
+    <h1><span class="tq">Токсичный</span> у тебя стыд или здоровый?</h1>
+    <p class="lead">Узнаешь, какой стыд живет в тебе и в какой сфере жизни он бьет по тебе сильнее всего: в отношениях, в деле, в теле.</p>
+    <div class="meta"><span class="chip">20 утверждений</span><span class="chip">3 минуты</span><span class="chip">результат сразу</span></div>
+    <button class="btn pulse" id="go">Пройти тест</button>
+    <div class="by">Алина Агеева · психолог, сексолог, телесный терапевт</div>
+  </div>
+</section>
+
+<!-- ВОПРОСЫ -->
+<section class="scr" id="quiz">
+  <div class="top"><button class="ghost" id="back">← назад</button><div class="count"><b id="n">1</b> / 20</div></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="q-wrap">
+    <div class="q-depth">Насколько это про тебя?</div>
+    <p class="q" id="qt"></p>
+    <div class="ans" id="ans">
+      <button data-v="2"><span class="dot"></span>Да, это про меня</button>
+      <button data-v="1"><span class="dot"></span>Бывает</button>
+      <button data-v="0"><span class="dot"></span>Нет</button>
+    </div>
+  </div>
+</section>
+
+<!-- ПОДСЧЕТ -->
+<section class="scr" id="calc">
+  <div class="sink"><i></i></div>
+  <h2 class="osw" style="font-size:26px">Смотрим глубже</h2>
+  <p>Над водой видно 20%. Остальное держит тело.</p>
+</section>
+
+<!-- РЕЗУЛЬТАТ -->
+<section class="scr" id="res">
+  <div class="res-head">
+    <div class="kicker">Твой результат</div>
+    <h2 class="verdict" id="vt"></h2>
+    <div class="pct"><span id="pc">0</span>%</div>
+    <div class="gauge"><span class="pin" id="pin"></span></div>
+    <div class="gl"><span>здоровый</span><span>токсичный</span><span>управляет жизнью</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Чем токсичный стыд отличается от здорового</h2>
+    <div class="vs">
+      <div class="h"><b>Здоровый</b>Приходит, когда сделала что-то не так. И уходит.</div>
+      <div class="x"><b>Токсичный</b>Стыдно уже не за поступок, а за себя целиком. Тело держит его годами.</div>
+    </div>
+    <p class="quote">«Стыд заливается в ядро личности, и человек целиком за себя начинает испытывать стыд»<br><span style="font-style:normal;color:var(--mut);font-size:13px">Алина Агеева</span></p>
+    <p id="vtext"></p>
+  </div>
+
+  <div class="card" id="mainSphere"></div>
+  <div class="card" id="secondSphere" style="display:none"></div>
+
+  <div class="card">
+    <h2 style="font-size:20px">Где стыд держит тебя</h2>
+    <div class="spheres" id="spheres"></div>
+  </div>
+
+  <div class="card cta">
+    <h2>Токсичный стыд не навсегда</h2>
+    <p>Но головой его не убрать: ты можешь все понимать и все равно сжиматься. Он держится в теле, и отпускает, когда тело проживает это по-другому.</p>
+    <p>На онлайн-тренинге Алина покажет, где стыд живет именно в твоем теле, и вы начнете его разжимать. А на разборах она вживую поработает с историями участниц.</p>
+    <div class="when">«Стыд. Секс. Суть 2.0» · онлайн · 17 и 19 декабря</div>
+    <a class="btn pulse" id="ctaBtn" href="#" target="_blank" rel="noopener">Хочу на тренинг</a>
+    <p class="note" style="margin-top:12px">Мест 120</p>
+  </div>
+
+  <p class="note">Тест не ставит диагноз. Он показывает, куда смотреть.</p>
+  <div class="again"><button class="ghost" id="again">Пройти еще раз</button></div>
+</section>
+
+</div>
+<script>
+// Ссылка на лендинг тренинга: вставить, когда Ира сверстает
+const TRAINING_URL = "#";
+
+const SPH = {
+  tya:{name:"Тащу все на себе", take:"Силы, отдых, близость. Ты держишь все, а тебя не держит никто.",
+       body:"Диафрагма, как будто обруч надели. Там живут стыд и вина. Отсюда «не дышу полной грудью».",
+       can:"Просить и делегировать без вины. Отдыхать до того, как сломалась."},
+  net:{name:"Не умею сказать «нет»", take:"Время, желания, уважение к себе. Ты живешь чужие планы, а злость остается внутри.",
+       body:"Горло. Там застревает несказанное «нет».",
+       can:"Отказывать спокойно, без оправданий и вины после."},
+  pr:{name:"Боюсь заявить о себе", take:"Деньги, рост, признание. Ты делаешь меньше, чем можешь, и ждешь, что заметят сами.",
+       body:"Грудь, там страх проявленности и чужой оценки. И горло, когда надо назвать цену.",
+       can:"Говорить о себе и своей ценности, не сжимаясь."},
+  otn:{name:"Отношения", take:"Близость, желание, удовольствие. Ты подстраиваешься, чтобы не потерять, и теряешь себя.",
+       body:"Низ живота и грудь. Там сексуальность и способность открываться.",
+       can:"Говорить о своих желаниях и получать удовольствие без стыда."},
+  bal:{name:"Разрываюсь между делом и семьей", take:"Радость и там, и там. Везде ты немного виновата.",
+       body:"[уточнить у Алины]",
+       can:"Расти в деле и не бояться, что рухнет пара."}
+};
+
+const Q = [
+ ["t","Когда ошибаюсь, думаю не «я ошиблась», а «со мной что-то не так»"],
+ ["tya","Мне проще сделать самой, чем объяснять и просить"],
+ ["net","Соглашаюсь, когда внутри «нет»"],
+ ["pr","Знаю, что могу больше, но не заявляю о себе"],
+ ["otn","Молчу о том, что меня не устраивает, чтобы не испортить отношения"],
+ ["bal","Когда занимаюсь делом, чувствую вину перед семьей. Когда с семьей, перед делом"],
+ ["t","Могу годами прокручивать в голове неловкую ситуацию"],
+ ["tya","Отдыхаю, только когда все дела сделаны. А они не заканчиваются"],
+ ["net","После отказа долго оправдываюсь и чувствую вину"],
+ ["t","Когда стыдно, тело сжимается: горят щеки, ком в горле, хочется исчезнуть"],
+ ["pr","Назвать свою цену или попросить прибавку: голос садится"],
+ ["otn","Бывает, иду на близость, чтобы не обидеть"],
+ ["bal","Боюсь, что если вырасту, отношения этого не выдержат"],
+ ["t","Внутри звучит голос, который критикует меня строже, чем кто-либо вокруг"],
+ ["tya","Кажется, если я отпущу контроль, все развалится"],
+ ["net","Злюсь, но молчу, думая, что подумают"],
+ ["pr","Пишу пост или сторис о себе, стираю, не публикую"],
+ ["t","Комплимент или похвала вызывают неловкость, хочется быстрее перевести тему"],
+ ["otn","О своих желаниях в сексе молчу даже с близким мужчиной"],
+ ["bal","Стыдно признаться, что хочу не только быть мамой и женой"]
+];
+
+const $ = id => document.getElementById(id);
+let i = 0, A = new Array(Q.length).fill(null), busy = false;
+
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
+function render(){
+  $('n').textContent = i+1;
+  $('prog').style.width = (i/Q.length*100)+'%';
+  $('qt').textContent = Q[i][1];
+  document.querySelectorAll('#ans button').forEach(b=>b.classList.toggle('sel', A[i]!==null && +b.dataset.v===A[i]));
+  $('back').style.visibility = i ? 'visible' : 'hidden';
+}
+$('go').onclick = ()=>{i=0;A.fill(null);render();show('quiz')};
+$('back').onclick = ()=>{if(i>0){i--;render()}};
+document.querySelectorAll('#ans button').forEach(b=>b.onclick=()=>{
+  if(busy) return; busy=true;
+  A[i]=+b.dataset.v; b.classList.add('sel');
+  setTimeout(()=>{
+    busy=false;
+    if(i<Q.length-1){i++;$('qt').style.opacity=0;setTimeout(()=>{render();$('qt').style.opacity=1},150)}
+    else{$('prog').style.width='100%';show('calc');setTimeout(result,2200)}
+  },260);
+});
+$('again').onclick = ()=>show('start');
+
+function sphereHTML(key, label){
+  const s = SPH[key];
+  const yes = Q.map((q,k)=>[q,A[k]]).filter(([q,a])=>q[0]===key && a===2).map(([q])=>q[1]);
+  const some = Q.map((q,k)=>[q,A[k]]).filter(([q,a])=>q[0]===key && a===1).map(([q])=>q[1]);
+  const list = (yes.length?yes:some).map(t=>'<li>'+t+'</li>').join('');
+  return '<div class="sphere-label">'+label+'</div><h2>'+s.name+'</h2>'+
+    (list?'<p style="margin:0;color:var(--mut);font-size:14px">Ты отметила:</p><ul class="marked">'+list+'</ul>':'')+
+    '<div class="rows">'+
+    '<div class="row"><div class="ic">−</div><div><b>Что забирает</b><span>'+s.take+'</span></div></div>'+
+    '<div class="row"><div class="ic">◎</div><div><b>Где живет в теле</b><span>'+s.body+'</span></div></div>'+
+    '<div class="row"><div class="ic">+</div><div><b>Станет возможным</b><span>'+s.can+'</span></div></div>'+
+    '</div>';
+}
+
+function result(){
+  const total = A.reduce((a,b)=>a+(b||0),0);
+  const pct = Math.round(total/(Q.length*2)*100);
+  const sc = {}; Object.keys(SPH).forEach(k=>sc[k]=0);
+  Q.forEach((q,k)=>{ if(sc[q[0]]!==undefined) sc[q[0]]+=A[k]||0 });
+  const order = Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);
+
+  let vt, vtext;
+  if(pct<15){vt='У тебя <span class="tq">здоровый</span> стыд';
+    vtext='Это редкость: такой результат у немногих. Стыд у тебя приходит и уходит. Но даже у тебя есть сфера, где он держит сильнее, посмотри ниже.'}
+  else if(pct<=50){vt='У тебя <span class="tq">токсичный</span> стыд';
+    vtext='Он не кричит, но тихо решает за тебя: где промолчать, где согласиться, где сделать самой. Ниже сфера, где он бьет сильнее всего.'}
+  else{vt='Токсичный стыд <span class="tq">управляет</span> твоей жизнью';
+    vtext='Стыд решает за тебя чаще, чем ты сама. Ты держишь это давно, и тело держит вместе с тобой. Ниже сфера, где он бьет сильнее всего.'}
+  $('vt').innerHTML = vt; $('vtext').textContent = vtext;
+
+  $('mainSphere').innerHTML = sphereHTML(order[0],'Сильнее всего бьет по тебе');
+  if(sc[order[1]]>0 && sc[order[0]]-sc[order[1]]<=1){
+    $('secondSphere').style.display='block';
+    $('secondSphere').innerHTML = sphereHTML(order[1],'И почти так же сильно');
+  } else $('secondSphere').style.display='none';
+
+  $('spheres').innerHTML = order.map((k,idx)=>{
+    const p=Math.round(sc[k]/6*100);
+    return '<div class="sp'+(idx===0?' lead':'')+'"><div class="nm"><span>'+SPH[k].name+'</span><b>'+p+'%</b></div><div class="tr"><i data-w="'+p+'"></i></div></div>'
+  }).join('');
+
+  $('ctaBtn').href = TRAINING_URL;
+  show('res');
+  // анимации
+  let c=0; const step=()=>{c+=Math.max(1,Math.round(pct/40)); if(c>=pct){c=pct} $('pc').textContent=c; if(c<pct) requestAnimationFrame(step)}; requestAnimationFrame(step);
+  setTimeout(()=>{$('pin').style.left='calc('+Math.min(pct,99)+'% - 2px)';
+    document.querySelectorAll('.sp .tr i').forEach(e=>e.style.width=e.dataset.w+'%')},120);
+}
+</script>
+</body></html>
