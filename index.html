@@ -97,10 +97,20 @@ h1,h2,.osw{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing
 .sp .tr i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--t2),var(--t));transition:width 1.2s ease}
 .sp.lead .nm{color:var(--cream);font-weight:600}
 .cta{background:linear-gradient(160deg,rgba(110,207,213,.16),rgba(14,32,38,.85));border-color:rgba(110,207,213,.4)}
-.cta h2{font-size:30px}
+
 .cta .when{font-family:Oswald;text-transform:uppercase;color:var(--cream);letter-spacing:.06em;font-size:15px;margin:8px 0 16px}
 .note{color:var(--mut);font-size:12px;text-align:center;margin:14px 0 0}
 .again{text-align:center;margin-top:8px}
+.bridge{color:#d6e2e3;margin:0}
+.card .tname{font-size:42px;margin:6px 0 8px}
+.offer{font-size:18px;font-weight:600;color:var(--cream)!important;line-height:1.35;margin:0 0 18px!important}
+.days{display:grid;gap:12px;margin-bottom:20px}
+.day{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(5,11,13,.45)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.dh b{font-family:Oswald;text-transform:uppercase;font-weight:500;color:var(--t);font-size:18px;letter-spacing:.04em}
+.dh span{font-size:13px;color:var(--mut)}
+.day ul{margin:0;padding-left:18px}.day li{margin:5px 0;color:#d6e2e3;font-size:15px}
+.tiny{font-size:12px!important;color:var(--mut)!important;margin:8px 0 0!important}
 </style>
 </head>
 <body>
@@ -169,12 +179,34 @@ h1,h2,.osw{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing
   </div>
 
   <div class="card cta">
-    <h2>Токсичный стыд не навсегда</h2>
-    <p>Но головой его не убрать: ты можешь все понимать и все равно сжиматься. Он держится в теле, и отпускает, когда тело проживает это по-другому.</p>
-    <p>На онлайн-тренинге Алина покажет, где стыд живет именно в твоем теле, и вы начнете его разжимать. А на разборах она вживую поработает с историями участниц.</p>
-    <div class="when">«Стыд. Секс. Суть 2.0» · онлайн · 17 и 19 декабря</div>
+    <p class="bridge">Токсичный стыд не навсегда. Но головой его не убрать: ты можешь все понимать и все равно сжиматься, откладывать себя и свою жизнь на потом. Он держится в теле и отпускает, когда тело проживает это по-другому.</p>
+    <div class="kicker" style="margin-top:18px">Онлайн-тренинг Алины Агеевой · 17 и 19 декабря</div>
+    <h2 class="tname">Стыд. Секс. Суть <span class="tq">2.0</span></h2>
+    <p class="offer">Как перестать откладывать жизнь на потом и реализовать свой потенциал в 2027</p>
+    <div class="days">
+      <div class="day">
+        <div class="dh"><b>День 1</b><span>17 декабря · чт · 19:00 мск</span></div>
+        <ul>
+          <li>Где в твоем теле живет стыд и как его разжать</li>
+          <li>Твой архетип и тень: что ты прячешь с детства и почему в этом твоя сила</li>
+          <li>Стратегия женской реализации на 2027: двигаться из своей природы, а не пытаться стать кем-то другим</li>
+          <li>Как начать заявлять о себе и ставить себя на первое место без чувства вины</li>
+          <li>Телесная практика вместе с Алиной</li>
+        </ul>
+      </div>
+      <div class="day">
+        <div class="dh"><b>День 2</b><span>19 декабря · сб · 14:00 мск</span></div>
+        <ul>
+          <li>Живые разборы с Алиной: что на самом деле тормозит твой рост и куда утекает энергия</li>
+          <li>Реализация в балансе: как совмещать роли мамы, жены и женщины в деле</li>
+          <li>Ключевые действия на 2027 в реализации, доходе, состоянии и проявленности</li>
+          <li>Героиней разбора можешь стать ты</li>
+        </ul>
+        <p class="tiny">Второй день в тарифе «С разборами»</p>
+      </div>
+    </div>
     <a class="btn pulse" id="ctaBtn" href="#" target="_blank" rel="noopener">Хочу на тренинг</a>
-    <p class="note" style="margin-top:12px">Мест 120</p>
+    <p class="note" style="margin-top:12px">Онлайн · 120 мест</p>
   </div>
 
   <p class="note">Тест не ставит диагноз. Он показывает, куда смотреть.</p>
@@ -217,14 +249,14 @@ const Q = [
  ["t","Когда стыдно, тело сжимается: горят щеки, ком в горле, хочется исчезнуть"],
  ["pr","Назвать свою цену или попросить прибавку: голос садится"],
  ["otn","Бывает, иду на близость, чтобы не обидеть"],
- ["bal","Боюсь, что если вырасту, отношения этого не выдержат"],
+ ["bal","Боюсь, что если вырасту в доходе, отношения этого не выдержат"],
  ["t","Внутри звучит голос, который критикует меня строже, чем кто-либо вокруг"],
  ["tya","Кажется, если я отпущу контроль, все развалится"],
  ["net","Злюсь, но молчу, думая, что подумают"],
  ["pr","Пишу пост или сторис о себе, стираю, не публикую"],
  ["t","Комплимент или похвала вызывают неловкость, хочется быстрее перевести тему"],
  ["otn","О своих желаниях в сексе молчу даже с близким мужчиной"],
- ["bal","Стыдно признаться, что хочу не только быть мамой и женой"]
+ ["bal","Хочу реализоваться не только как мама и жена, но стыдно в этом признаться"]
 ];
 
 const $ = id => document.getElementById(id);
